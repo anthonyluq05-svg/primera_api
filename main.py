@@ -72,7 +72,7 @@ def edit_one_post(post_id):
         conn.close()
         return redirect(url_for('get_all_posts'))
 
-@app.route('/post/delete/<int:post_id>', methods=['POST'])
+@app.route('/post/delete/<int:post_id>', methods=['DELETE'])
 def delete_one_post(post_id):
     conn = get_db_connection()
     post_data = conn.execute('SELECT * FROM posts WHERE id = ?', (post_id,)).fetchone()
@@ -82,7 +82,7 @@ def delete_one_post(post_id):
     conn.execute('DELETE FROM posts WHERE id = ?', (post_id,))
     conn.commit()
     conn.close()
-    return redirect(url_for('get_all_posts'))
+    return ""
 
 
 
